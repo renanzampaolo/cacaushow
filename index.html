@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CACAU SHOW - Estoque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Vitrine: faixa marrom com o nome da loja, filtros por linha de produto, grade de cards com ilustração, preço e estoque */
+:root{
+  --bg:#f7f1ea; --surface:#fffdfa; --ink:#2b1a12; --muted:#7a6457;
+  --cocoa:#4a2618; --gold:#c8963e; --line:#e8dccf;
+  --ok:#3f7d4e; --low:#b5562b; --out:#9a8c84;
+  --display:"Fraunces", Georgia, serif; --body:"DM Sans", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a110d; --surface:#251812; --ink:#f3e8de; --muted:#b8a294;
+    --cocoa:#3a1d12; --gold:#e0b25c; --line:#3a2a21;
+    --ok:#7cc28d; --low:#f08a5d; --out:#7d6f68; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a110d; --surface:#251812; --ink:#f3e8de; --muted:#b8a294;
+  --cocoa:#3a1d12; --gold:#e0b25c; --line:#3a2a21;
+  --ok:#7cc28d; --low:#f08a5d; --out:#7d6f68; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.45}
+header{background:#521f0a;color:#f6ead9;padding:24px 16px 26px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mark{width:132px;height:auto;flex:none}
+.brand{border-left:1px solid rgba(250,117,24,.45);padding-left:18px}
+.brand small{display:block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#f8a35e}
+.brand h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.6rem);margin:2px 0 0;line-height:1.05;text-wrap:balance}
+.stamp{margin-left:auto;font-size:.85rem;color:#e9dccb;text-align:right}
+.stamp b{display:block;font-size:1rem;color:#fff}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.chip-stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.9rem;color:var(--muted)}
+.chip-stat b{color:var(--ink);font-size:1.15rem;margin-right:4px;font-variant-numeric:tabular-nums}
+.promo{margin:24px 0 0;display:grid;grid-template-columns:1.35fr 1fr;border-radius:16px;overflow:hidden;background:#8e1414;color:#fff6ec;border:1px solid var(--line)}
+.promo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9}
+.promo .txt{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:radial-gradient(circle at 90% 10%,rgba(255,215,140,.18),transparent 55%)}
+.promo .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:#f3c66b;color:#5a1208;padding:4px 10px;border-radius:999px}
+.promo h2{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.12;margin:0;text-wrap:balance}
+.promo p{margin:0;font-size:1rem;color:#ffe2cf}
+@media (max-width:640px){.promo{grid-template-columns:1fr}.promo .txt{padding:18px}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0 20px}
+.search{flex:1 1 220px;min-width:0;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.search:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2b1a12;font-weight:700}
+.grid{display:flex;flex-direction:column;gap:10px;padding-bottom:40px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:140px 1fr auto;align-items:stretch}
+.item.out{opacity:.6}
+.art{position:relative;min-height:112px}
+.art img{position:absolute;inset:0;margin:auto;max-height:82%;max-width:86%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.art svg{position:absolute;inset:0;margin:auto;width:62%;height:auto}
+.info{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.line{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.name{font-family:var(--display);font-weight:500;font-size:1.32rem;margin:0;line-height:1.2}
+.price{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
+.price span{font-size:.8rem;font-weight:500;color:var(--muted);margin-right:2px}
+.qty{--c:var(--ok);width:144px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border-left:3px solid var(--c)}
+.qty b{font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.qty span{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:4px}
+.qty.low{--c:var(--low)} .qty.out{--c:var(--out)}
+@media (max-width:480px){.item{grid-template-columns:96px 1fr auto}.art{min-height:104px}.qty{width:100px;padding:8px 8px}.qty b{font-size:1.9rem}.name{font-size:1.14rem}.info{padding:10px 12px}}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:20px 0 32px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img class="mark" src="fotos/logo.webp" alt="Cacau Show">
+    <div class="brand">
+      <small>Vitrine de chocolates</small>
+      <h1>Taquaral I</h1>
+    </div>
+    <div class="stamp">Estoque atualizado em<b id="upd"></b></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="promo" aria-label="Pedidos de Natal">
+    <img src="fotos/banner-natal.webp" alt="Produtos de Natal Cacau Show">
+    <div class="txt">
+      <span class="tag">Natal 2026</span>
+      <h2>Já estamos aceitando pedidos de Natal</h2>
+      <p>Entre em contato para receber o catálogo completo.</p>
+    </div>
+  </section>
+  <div class="tools">
+    <label for="q" style="position:absolute;left:-9999px">Buscar produto</label>
+    <input id="q" class="search" type="search" placeholder="Buscar sabor ou produto">
+    <div class="tabs" id="tabs" role="group" aria-label="Filtrar por linha"></div>
+  </div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<footer><div class="wrap">Preços por unidade. Disponibilidade sujeita à confirmação na hora do pedido.</div></footer>
+
+<script id="dados" type="application/json">
+{
+  "atualizado": "03/12/2026",
+  "produtos": [
+    {"linha":"Mini Barra","sabor":"Ao Leite Zero Lactose","preco":6.99,"estoque":5,"foto":"fotos/minibarra-zero-lactose.webp"},
+    {"linha":"Mini Barra","sabor":"Laranja","preco":5.29,"estoque":8,"foto":"fotos/minibarra-laranja.webp"},
+    {"linha":"Mini Show","sabor":"Gianduia","preco":42.49,"estoque":1,"foto":"fotos/minishow-gianduia.webp"},
+    {"linha":"Mini Trufa","sabor":"Pistache","preco":3.79,"estoque":3,"foto":"fotos/minitrufa-pistache.webp"},
+    {"linha":"Tablete La Creme","sabor":"Ao Leite Recheado","preco":24.99,"estoque":0,"foto":"fotos/tablete-lacreme-recheado.webp"},
+    {"linha":"Trufa 30g","sabor":"Avelã","preco":6.49,"estoque":3,"foto":"fotos/trufa-avela.webp"},
+    {"linha":"Trufa 30g","sabor":"Branco","preco":5.29,"estoque":4,"foto":"fotos/trufa-branco.webp"},
+    {"linha":"Trufa 30g","sabor":"Coco","preco":5.29,"estoque":2,"foto":"fotos/trufa-coco.webp"},
+    {"linha":"Trufa 30g","sabor":"Maracujá","preco":5.29,"estoque":4,"foto":"fotos/trufa-maracuja.webp"},
+    {"linha":"Trufa 30g","sabor":"Marula","preco":6.49,"estoque":1,"foto":"fotos/trufa-marula.webp"},
+    {"linha":"Trufa 30g","sabor":"Morango","preco":5.29,"estoque":10,"foto":"fotos/trufa-morango.webp"},
+    {"linha":"Trufa 30g","sabor":"Petit Gateau","preco":6.49,"estoque":7,"foto":"fotos/trufa-petit-gateau.webp"},
+    {"linha":"Trufa 30g","sabor":"Speculoos","preco":5.29,"estoque":5,"foto":"fotos/trufa-speculoos.webp"},
+    {"linha":"Trufa 30g","sabor":"Torta de Limão","preco":5.29,"estoque":0,"foto":"fotos/trufa-torta-limao.webp"},
+    {"linha":"Trufa 30g","sabor":"Tradicional","preco":5.29,"estoque":5,"foto":"fotos/trufa-tradicional.webp"}
+  ]
+}
+</script>
+<script>
+const D = JSON.parse(document.getElementById("dados").textContent);
+const P = D.produtos;
+document.getElementById("upd").textContent = D.atualizado;
+
+// Cor de fundo e do produto por sabor
+const SABOR = {
+  "Ao Leite Zero Lactose":["#e9e3f0","#5a2e1b"],"Laranja":["#f6d9b8","#e07b24"],"Pistache":["#dfe8c9","#7f9a3c"],"Branco":["#f3ece0","#efe3cc"],
+  "Coco":["#eee9e1","#f5f0e6"],"Maracujá":["#f7e6a6","#e2a92a"],"Morango":["#f6d3d6","#d0566a"],
+  "Torta de Limão":["#e6efc4","#b7c94a"],"Avelã":["#ead8c4","#8a5a35"],"Marula":["#efdcc0","#b07a3c"],
+  "Speculoos":["#ecd6bd","#a8693a"],"Petit Gateau":["#e3cfc4","#4a2416"],"Gianduia":["#e6d3c2","#6b3a22"]
+};
+const cor = p => SABOR[p.sabor] || ["#e9d8c8","#5a2e1b"];
+
+function arte(p){
+  const [,c] = cor(p);
+  if (p.linha.startsWith("Trufa") || p.linha === "Mini Trufa")
+    return `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="38" ry="6" fill="rgba(0,0,0,.12)"/>
+      <path d="M22 70 Q20 28 60 22 Q100 28 98 70 Q96 84 60 84 Q24 84 22 70Z" fill="${c}"/>
+      <path d="M34 44 Q60 30 86 44" stroke="rgba(255,255,255,.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M48 24 Q60 12 72 24" stroke="#5a2e1b" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+  if (p.linha === "Mini Show")
+    return `<svg viewBox="0 0 120 100"><rect x="18" y="26" width="84" height="56" rx="8" fill="${c}"/>
+      <rect x="18" y="26" width="84" height="14" rx="6" fill="#c8963e"/>
+      ${[0,1,2,3].map(i=>`<circle cx="${33+i*18}" cy="62" r="7" fill="rgba(255,255,255,.25)"/>`).join("")}</svg>`;
+  const w = p.linha.startsWith("Tablete") ? 92 : 70, x = 60 - w/2;
+  let sq = "";
+  for (let r=0;r<2;r++) for (let k=0;k<(w>80?4:3);k++)
+    sq += `<rect x="${x+6+k*((w-12)/(w>80?4:3))}" y="${32+r*24}" width="${(w-12)/(w>80?4:3)-4}" height="20" rx="3" fill="rgba(255,255,255,.18)"/>`;
+  return `<svg viewBox="0 0 120 100"><rect x="${x}" y="26" width="${w}" height="56" rx="6" fill="${c}"/>${sq}</svg>`;
+}
+
+const fmt = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+function status(n){
+  if (n <= 0) return `<div class="qty out"><b>0</b><span>Esgotado</span></div>`;
+  if (n <= 2) return `<div class="qty low"><b>${n}</b><span>${n === 1 ? "Última unidade" : "Últimas unidades"}</span></div>`;
+  return `<div class="qty ok"><b>${n}</b><span>disponíveis</span></div>`;
+}
+
+const linhas = ["Todos", ...new Set(P.map(p => p.linha))];
+let filtro = "Todos";
+const tabs = document.getElementById("tabs");
+tabs.innerHTML = linhas.map(l => `<button class="tab" id="tab-${l.replace(/\W+/g,"-")}" aria-pressed="${l===filtro}">${l}</button>`).join("");
+tabs.addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  filtro = b.textContent;
+  tabs.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", t === b));
+  render();
+});
+document.getElementById("q").addEventListener("input", render);
+
+
+
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const lista = P.filter(p => (filtro==="Todos"||p.linha===filtro) &&
+      (`${p.linha} ${p.sabor}`).toLowerCase().includes(q))
+    .sort((a,b) => (b.estoque>0)-(a.estoque>0));
+  document.getElementById("grid").innerHTML = lista.length ? lista.map(p => `
+    <article class="item${p.estoque<=0?" out":""}">
+      <div class="art" style="background:${cor(p)[0]}">${p.foto ? `<img src="${p.foto}" alt="${p.linha} ${p.sabor}" loading="lazy">` : arte(p)}</div>
+      <div class="info">
+        <span class="line">${p.linha}</span>
+        <h2 class="name">${p.sabor}</h2>
+        <div class="price"><span>R$</span>${fmt(p.preco)}</div>
+      </div>
+      ${status(p.estoque)}
+    </article>`).join("") : `<p class="empty">Nenhum produto encontrado.</p>`;
+}
+render();
+</script>
+</body>
+</html>
