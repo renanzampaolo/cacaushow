@@ -1,6 +1,6 @@
 {
-  // Vitrine pública da Cacau Show Taquaral I (só arquivos estáticos)
+  // Vitrine pública da Cacau Show Taquaral I (só arquivos estáticos, todos na raiz do repositório)
   "name": "cacaushow",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./" }
 }
