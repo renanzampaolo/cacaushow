@@ -130,9 +130,25 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 }
 </script>
 <script>
-const D = JSON.parse(document.getElementById("dados").textContent);
-const P = D.produtos;
+// Estoque: vem do arquivo dados.csv (atualizado pelo Claude). Se falhar, usa a cópia abaixo.
+let D = JSON.parse(document.getElementById("dados").textContent);
+let P = D.produtos;
 document.getElementById("upd").textContent = D.atualizado;
+fetch("dados.csv", {cache: "no-store"}).then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
+  const linhas = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const prod = [];
+  let upd = D.atualizado;
+  for (const l of linhas) {
+    const c = l.split(";").map(x => x.trim());
+    if (c[0].toLowerCase() === "atualizado") { upd = c[1]; continue; }
+    if (c.length < 4) continue;
+    prod.push({linha: c[0], sabor: c[1], preco: parseFloat(c[2].replace(",", ".")), estoque: parseInt(c[3], 10) || 0, foto: c[4] || ""});
+  }
+  if (!prod.length) return;
+  D = {atualizado: upd, produtos: prod}; P = prod;
+  document.getElementById("upd").textContent = upd;
+  montarAbas(); render();
+}).catch(() => {});
 
 // Cor de fundo e do produto por sabor
 const SABOR = {
@@ -168,10 +184,14 @@ function status(n){
   return `<div class="qty ok"><b>${n}</b><span>disponíveis</span></div>`;
 }
 
-const linhas = ["Todos", ...new Set(P.map(p => p.linha))];
 let filtro = "Todos";
 const tabs = document.getElementById("tabs");
-tabs.innerHTML = linhas.map(l => `<button class="tab" id="tab-${l.replace(/\W+/g,"-")}" aria-pressed="${l===filtro}">${l}</button>`).join("");
+function montarAbas(){
+  const linhas = ["Todos", ...new Set(P.map(p => p.linha))];
+  if (!linhas.includes(filtro)) filtro = "Todos";
+  tabs.innerHTML = linhas.map(l => `<button class="tab" id="tab-${l.replace(/\W+/g,"-")}" aria-pressed="${l===filtro}">${l}</button>`).join("");
+}
+montarAbas();
 tabs.addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
   filtro = b.textContent;
