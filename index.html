@@ -115,18 +115,31 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
     {"linha":"Mini Barra","sabor":"Laranja","preco":5.29,"estoque":8,"foto":"minibarra-laranja.webp"},
     {"linha":"Mini Panetone","sabor":"Brigadeiro","preco":31.99,"estoque":1,"foto":"mini-panetone-brigadeiro.webp"},
     {"linha":"Mini Show","sabor":"Gianduia","preco":42.49,"estoque":1,"foto":"minishow-gianduia.webp"},
+    {"linha":"Mini Trufa","sabor":"Panetone","preco":3.79,"estoque":13,"foto":""},
     {"linha":"Mini Trufa","sabor":"Pistache","preco":3.79,"estoque":3,"foto":"minitrufa-pistache.webp"},
+    {"linha":"Panetone","sabor":"Gotas de Chocolate","preco":49.99,"estoque":2,"foto":""},
+    {"linha":"Tablete","sabor":"Brigadeiro","preco":21.29,"estoque":2,"foto":""},
+    {"linha":"Tablete Bendito Cacao","sabor":"72%","preco":29.99,"estoque":2,"foto":""},
+    {"linha":"Tablete Dreams","sabor":"Mil Folhas Avelã","preco":27.98,"estoque":2,"foto":""},
+    {"linha":"Tablete Dreams","sabor":"Torta de Maracujá","preco":27.98,"estoque":2,"foto":""},
+    {"linha":"Tablete Dreams","sabor":"Torta de Morango","preco":27.98,"estoque":2,"foto":""},
     {"linha":"Tablete La Creme","sabor":"Ao Leite Recheado","preco":24.99,"estoque":0,"foto":"tablete-lacreme-recheado.webp"},
-    {"linha":"Trufa 30g","sabor":"Avelã","preco":6.49,"estoque":3,"foto":"trufa-avela.webp"},
-    {"linha":"Trufa 30g","sabor":"Branco","preco":5.29,"estoque":4,"foto":"trufa-branco.webp"},
-    {"linha":"Trufa 30g","sabor":"Coco","preco":5.29,"estoque":2,"foto":"trufa-coco.webp"},
-    {"linha":"Trufa 30g","sabor":"Maracujá","preco":5.29,"estoque":4,"foto":"trufa-maracuja.webp"},
-    {"linha":"Trufa 30g","sabor":"Marula","preco":6.49,"estoque":1,"foto":"trufa-marula.webp"},
+    {"linha":"Tablete La Creme","sabor":"Gianduia","preco":21.29,"estoque":2,"foto":""},
+    {"linha":"Tablete La Creme","sabor":"Mezzo","preco":21.29,"estoque":2,"foto":""},
+    {"linha":"Tablete La Creme","sabor":"Pistache","preco":24.49,"estoque":2,"foto":""},
+    {"linha":"Trufa 30g","sabor":"Avelã","preco":6.49,"estoque":13,"foto":"trufa-avela.webp"},
+    {"linha":"Trufa 30g","sabor":"Branco","preco":5.29,"estoque":9,"foto":"trufa-branco.webp"},
+    {"linha":"Trufa 30g","sabor":"Coco","preco":5.29,"estoque":10,"foto":"trufa-coco.webp"},
+    {"linha":"Trufa 30g","sabor":"Intenso 55%","preco":5.29,"estoque":5,"foto":""},
+    {"linha":"Trufa 30g","sabor":"Maracujá","preco":5.29,"estoque":12,"foto":"trufa-maracuja.webp"},
+    {"linha":"Trufa 30g","sabor":"Marula","preco":6.49,"estoque":6,"foto":"trufa-marula.webp"},
+    {"linha":"Trufa 30g","sabor":"Menta","preco":5.29,"estoque":5,"foto":""},
+    {"linha":"Trufa 30g","sabor":"Mezzo","preco":5.29,"estoque":5,"foto":""},
     {"linha":"Trufa 30g","sabor":"Morango","preco":5.29,"estoque":10,"foto":"trufa-morango.webp"},
     {"linha":"Trufa 30g","sabor":"Petit Gateau","preco":6.49,"estoque":7,"foto":"trufa-petit-gateau.webp"},
     {"linha":"Trufa 30g","sabor":"Speculoos","preco":5.29,"estoque":5,"foto":"trufa-speculoos.webp"},
     {"linha":"Trufa 30g","sabor":"Torta de Limão","preco":5.29,"estoque":0,"foto":"trufa-torta-limao.webp"},
-    {"linha":"Trufa 30g","sabor":"Tradicional","preco":5.29,"estoque":5,"foto":"trufa-tradicional.webp"}
+    {"linha":"Trufa 30g","sabor":"Tradicional","preco":5.29,"estoque":10,"foto":"trufa-tradicional.webp"}
   ]
 }
 </script>
@@ -156,7 +169,8 @@ const SABOR = {
   "Ao Leite Zero Lactose":["#e9e3f0","#5a2e1b"],"Laranja":["#f6d9b8","#e07b24"],"Pistache":["#dfe8c9","#7f9a3c"],"Branco":["#f3ece0","#efe3cc"],
   "Coco":["#eee9e1","#f5f0e6"],"Maracujá":["#f7e6a6","#e2a92a"],"Morango":["#f6d3d6","#d0566a"],
   "Torta de Limão":["#e6efc4","#b7c94a"],"Avelã":["#ead8c4","#8a5a35"],"Marula":["#efdcc0","#b07a3c"],
-  "Speculoos":["#ecd6bd","#a8693a"],"Petit Gateau":["#e3cfc4","#4a2416"],"Gianduia":["#e6d3c2","#6b3a22"],"Brigadeiro":["#ead2c6","#6a2a1e"]
+  "Speculoos":["#ecd6bd","#a8693a"],"Petit Gateau":["#e3cfc4","#4a2416"],"Gianduia":["#e6d3c2","#6b3a22"],"Brigadeiro":["#ead2c6","#6a2a1e"],
+  "Torta de Morango":["#f6d3d6","#d0566a"],"Mil Folhas Avelã":["#ead8c4","#8a5a35"],"Torta de Maracujá":["#f7e6a6","#e2a92a"],"Gotas de Chocolate":["#ecd6bd","#5a2e1b"],"Mezzo":["#e3cfc4","#5a2e1b"],"72%":["#dcc6b8","#3b1d10"],"Menta":["#d6eee2","#4fa37f"],"Intenso 55%":["#dcc6b8","#4a2416"],"Panetone":["#efdcc0","#b07a3c"]
 };
 const cor = p => SABOR[p.sabor] || ["#e9d8c8","#5a2e1b"];
 
