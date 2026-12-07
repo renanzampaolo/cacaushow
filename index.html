@@ -65,6 +65,7 @@ header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .info{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
 .line{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .name{font-family:var(--display);font-weight:500;font-size:1.32rem;margin:0;line-height:1.2}
+.peso{display:inline-block;font-family:var(--body,inherit);font-size:.72rem;font-weight:700;letter-spacing:.02em;color:#6b3a22;background:#f1e4d6;border:1px solid #e3cfbb;border-radius:999px;padding:2px 8px;margin-right:8px;vertical-align:.25em;white-space:nowrap}
 .price{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
 .price span{font-size:.8rem;font-weight:500;color:var(--muted);margin-right:2px}
 .qty{--c:var(--ok);width:144px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border-left:3px solid var(--c)}
@@ -111,35 +112,35 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 {
   "atualizado": "06/12/2026",
   "produtos": [
-    {"linha":"Mini Barra","sabor":"Ao Leite Zero Lactose","preco":6.99,"estoque":5,"foto":"minibarra-zero-lactose.webp"},
-    {"linha":"Mini Barra","sabor":"Laranja","preco":5.29,"estoque":8,"foto":"minibarra-laranja.webp"},
-    {"linha":"Mini Panetone","sabor":"Brigadeiro","preco":31.99,"estoque":1,"foto":"mini-panetone-brigadeiro.webp"},
-    {"linha":"Mini Show","sabor":"Gianduia","preco":42.49,"estoque":1,"foto":"minishow-gianduia.webp"},
-    {"linha":"Mini Trufa","sabor":"Panetone","preco":3.79,"estoque":11,"foto":"minitrufa-panetone.webp"},
-    {"linha":"Mini Trufa","sabor":"Pistache","preco":3.79,"estoque":3,"foto":"minitrufa-pistache.webp"},
-    {"linha":"Panetone","sabor":"Gotas de Chocolate","preco":49.99,"estoque":2,"foto":"panetone-gotas-chocolate.webp"},
-    {"linha":"Tablete","sabor":"Brigadeiro","preco":21.29,"estoque":2,"foto":"tablete-brigadeiro.webp"},
-    {"linha":"Tablete Bendito Cacao","sabor":"72%","preco":29.99,"estoque":2,"foto":"tablete-bendito-72.webp"},
-    {"linha":"Tablete 50g","sabor":"Mil Folhas Avelã","preco":13.99,"estoque":2,"foto":"tablete50-milfolhas-avela.webp"},
-    {"linha":"Tablete 50g","sabor":"Torta de Maracujá","preco":13.99,"estoque":2,"foto":"tablete50-torta-maracuja.webp"},
-    {"linha":"Tablete 50g","sabor":"Torta de Morango","preco":13.99,"estoque":2,"foto":"tablete50-torta-morango.webp"},
-    {"linha":"Tablete La Creme","sabor":"Ao Leite Recheado","preco":24.99,"estoque":0,"foto":"tablete-lacreme-recheado.webp"},
-    {"linha":"Tablete La Creme","sabor":"Gianduia","preco":21.29,"estoque":2,"foto":"tablete-lacreme-gianduia.webp"},
-    {"linha":"Tablete La Creme","sabor":"Mezzo","preco":21.29,"estoque":2,"foto":"tablete-lacreme-mezzo.webp"},
-    {"linha":"Tablete La Creme","sabor":"Pistache","preco":24.49,"estoque":2,"foto":"tablete-lacreme-pistache.webp"},
-    {"linha":"Trufa 30g","sabor":"Avelã","preco":6.49,"estoque":13,"foto":"trufa-avela.webp"},
-    {"linha":"Trufa 30g","sabor":"Branco","preco":5.29,"estoque":9,"foto":"trufa-branco.webp"},
-    {"linha":"Trufa 30g","sabor":"Coco","preco":5.29,"estoque":10,"foto":"trufa-coco.webp"},
-    {"linha":"Trufa 30g","sabor":"Intenso 55%","preco":5.29,"estoque":5,"foto":"trufa-intenso-55.webp"},
-    {"linha":"Trufa 30g","sabor":"Maracujá","preco":5.29,"estoque":10,"foto":"trufa-maracuja.webp"},
-    {"linha":"Trufa 30g","sabor":"Marula","preco":6.49,"estoque":6,"foto":"trufa-marula.webp"},
-    {"linha":"Trufa 30g","sabor":"Menta","preco":5.29,"estoque":5,"foto":"trufa-menta.webp"},
-    {"linha":"Trufa 30g","sabor":"Mezzo","preco":5.29,"estoque":5,"foto":"trufa-mezzo.webp"},
-    {"linha":"Trufa 30g","sabor":"Morango","preco":5.29,"estoque":10,"foto":"trufa-morango.webp"},
-    {"linha":"Trufa 30g","sabor":"Petit Gateau","preco":6.49,"estoque":7,"foto":"trufa-petit-gateau.webp"},
-    {"linha":"Trufa 30g","sabor":"Speculoos","preco":5.29,"estoque":5,"foto":"trufa-speculoos.webp"},
-    {"linha":"Trufa 30g","sabor":"Torta de Limão","preco":5.29,"estoque":0,"foto":"trufa-torta-limao.webp"},
-    {"linha":"Trufa 30g","sabor":"Tradicional","preco":5.29,"estoque":10,"foto":"trufa-tradicional.webp"}
+    {"linha":"Mini Barra","sabor":"Ao Leite Zero Lactose","preco":6.99,"estoque":5,"foto":"minibarra-zero-lactose.webp","peso":"20g"},
+    {"linha":"Mini Barra","sabor":"Laranja","preco":5.29,"estoque":8,"foto":"minibarra-laranja.webp","peso":"20g"},
+    {"linha":"Mini Panetone","sabor":"Brigadeiro","preco":31.99,"estoque":1,"foto":"mini-panetone-brigadeiro.webp","peso":"130g"},
+    {"linha":"Mini Show","sabor":"Gianduia","preco":42.49,"estoque":1,"foto":"minishow-gianduia.webp","peso":"108g"},
+    {"linha":"Mini Trufa","sabor":"Panetone","preco":3.79,"estoque":11,"foto":"minitrufa-panetone.webp","peso":"13,5g"},
+    {"linha":"Mini Trufa","sabor":"Pistache","preco":3.79,"estoque":3,"foto":"minitrufa-pistache.webp","peso":"13,5g"},
+    {"linha":"Panetone","sabor":"Gotas de Chocolate","preco":49.99,"estoque":2,"foto":"panetone-gotas-chocolate.webp","peso":"450g"},
+    {"linha":"Tablete","sabor":"Brigadeiro","preco":21.29,"estoque":2,"foto":"tablete-brigadeiro.webp","peso":"100g"},
+    {"linha":"Tablete Bendito Cacao","sabor":"72%","preco":29.99,"estoque":2,"foto":"tablete-bendito-72.webp","peso":"100g"},
+    {"linha":"Tablete 50g","sabor":"Mil Folhas Avelã","preco":13.99,"estoque":2,"foto":"tablete50-milfolhas-avela.webp","peso":"50g"},
+    {"linha":"Tablete 50g","sabor":"Torta de Maracujá","preco":13.99,"estoque":2,"foto":"tablete50-torta-maracuja.webp","peso":"50g"},
+    {"linha":"Tablete 50g","sabor":"Torta de Morango","preco":13.99,"estoque":2,"foto":"tablete50-torta-morango.webp","peso":"50g"},
+    {"linha":"Tablete La Creme","sabor":"Ao Leite Recheado","preco":24.99,"estoque":0,"foto":"tablete-lacreme-recheado.webp","peso":"100g"},
+    {"linha":"Tablete La Creme","sabor":"Gianduia","preco":21.29,"estoque":2,"foto":"tablete-lacreme-gianduia.webp","peso":"100g"},
+    {"linha":"Tablete La Creme","sabor":"Mezzo","preco":21.29,"estoque":2,"foto":"tablete-lacreme-mezzo.webp","peso":"100g"},
+    {"linha":"Tablete La Creme","sabor":"Pistache","preco":24.49,"estoque":2,"foto":"tablete-lacreme-pistache.webp","peso":"100g"},
+    {"linha":"Trufa 30g","sabor":"Avelã","preco":6.49,"estoque":13,"foto":"trufa-avela.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Branco","preco":5.29,"estoque":9,"foto":"trufa-branco.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Coco","preco":5.29,"estoque":10,"foto":"trufa-coco.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Intenso 55%","preco":5.29,"estoque":5,"foto":"trufa-intenso-55.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Maracujá","preco":5.29,"estoque":10,"foto":"trufa-maracuja.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Marula","preco":6.49,"estoque":6,"foto":"trufa-marula.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Menta","preco":5.29,"estoque":5,"foto":"trufa-menta.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Mezzo","preco":5.29,"estoque":5,"foto":"trufa-mezzo.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Morango","preco":5.29,"estoque":10,"foto":"trufa-morango.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Petit Gateau","preco":6.49,"estoque":7,"foto":"trufa-petit-gateau.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Speculoos","preco":5.29,"estoque":5,"foto":"trufa-speculoos.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Torta de Limão","preco":5.29,"estoque":0,"foto":"trufa-torta-limao.webp","peso":"30g"},
+    {"linha":"Trufa 30g","sabor":"Tradicional","preco":5.29,"estoque":10,"foto":"trufa-tradicional.webp","peso":"30g"}
   ]
 }
 </script>
@@ -156,7 +157,7 @@ fetch("dados.csv", {cache: "no-store"}).then(r => r.ok ? r.text() : Promise.reje
     const c = l.split(";").map(x => x.trim());
     if (c[0].toLowerCase() === "atualizado") { upd = c[1]; continue; }
     if (c.length < 4) continue;
-    prod.push({linha: c[0], sabor: c[1], preco: parseFloat(c[2].replace(",", ".")), estoque: parseInt(c[3], 10) || 0, foto: c[4] || ""});
+    prod.push({linha: c[0], sabor: c[1], preco: parseFloat(c[2].replace(",", ".")), estoque: parseInt(c[3], 10) || 0, foto: c[4] || "", peso: c[5] || ""});
   }
   if (!prod.length) return;
   D = {atualizado: upd, produtos: prod}; P = prod;
@@ -226,8 +227,8 @@ function render(){
     <article class="item${p.estoque<=0?" out":""}">
       <div class="art" style="background:${cor(p)[0]}">${p.foto ? `<img src="${p.foto}" alt="${p.linha} ${p.sabor}" loading="lazy">` : arte(p)}</div>
       <div class="info">
-        <span class="line">${p.linha}</span>
-        <h2 class="name">${p.sabor}</h2>
+        <span class="line">${p.linha.replace(/\s+\d+([,.]\d+)?g$/i,"")}</span>
+        <h2 class="name">${p.peso ? `<span class="peso">${p.peso}</span>` : ""}${p.sabor}</h2>
         <div class="price"><span>R$</span>${fmt(p.preco)}</div>
       </div>
       ${status(p.estoque)}
